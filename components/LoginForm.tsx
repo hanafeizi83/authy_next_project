@@ -1,6 +1,8 @@
 "use client";
 import { signIn } from "next-auth/react";
 import { useState } from "react";
+import { Input } from "./ui/input";
+import { Button } from "./ui/button";
 
 export function LoginForm() {
   const [error, setError] = useState<string | null>(null);
@@ -20,17 +22,27 @@ export function LoginForm() {
   };
 
   return (
-    <form action={credentialsAction}>
-      <label htmlFor="userName">
-        userName
-        <input type="text" id="userName" name="userName" />
-      </label>
-      <label htmlFor="password">
-        Password
-        <input type="password" id="password" name="password" />
-      </label>
-      <input type="submit" value="Sign In" />
+    <form className="space-y-3" action={credentialsAction}>
+      <label className="sr-only" htmlFor="userName">userName</label>
+      <Input
+        placeholder="UserName"
+        className="InputFeiled"
+        type="text"
+        id="userName"
+        name="userName"
+      />
+      <label className="sr-only" htmlFor="password">Password</label>
+      <Input
+        placeholder="Password"
+        className="InputFeiled"
+        type="password"
+        id="password"
+        name="password"
+      />
       {error && <p>{error}</p>}
+      <Button
+       className="w-full bg-brand-primary text-gray-900 hover:bg-brand-primary/90 cursor-pointer" 
+       type="submit">Sign in</Button>
     </form>
   );
 }

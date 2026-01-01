@@ -4,6 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --background-bg: #fdfdfb;
   --brand-primary: #65c3c7;
   --brand-secondary: #2d1155;
   --brand-accent: #ed9dbb;
@@ -42,6 +43,7 @@
 }
 
 @theme inline {
+  --color-Background: var(--background-bg);
   --color-brand-primary: var(--brand-primary);
   --color-brand-secondary: var(--brand-secondary);
   --color-brand-accent: var(--brand-accent);
@@ -86,9 +88,6 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
 }
-
-
-
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -123,11 +122,20 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+.body {
+  background-color: var(--background-bg);
+}
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer components{
+  .InputFeiled{
+    @apply w-full p-2 rounded-md border border-gray-200 focus:border-brand-secondary focus:ring-2 focus:ring-brand-secondary/20 outline-none transition-all bg-gray-50 
   }
 }
