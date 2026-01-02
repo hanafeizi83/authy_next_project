@@ -10,10 +10,6 @@ interface IDashboardLayoutProp {
 const DashboardLayout = async ({ children }: IDashboardLayoutProp) => {
   const session = await auth();
   
-
-  if(!session){
-    redirect('/login')
-  }
   return (
     <div className="min-h-screen">
       <div className="flex max-w-7xl mx-auto">
