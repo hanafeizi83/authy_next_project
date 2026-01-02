@@ -12,7 +12,11 @@ const Header = async () => {
         <div className="flex gap-4">
           <NavLink href="/" name="Home" />
           {session ? (
-            <NavLink href={"/dashboard"} name="Dashboard" />
+            <NavLink
+              href={"/dashboard"}
+              name="Dashboard"
+              matchPattern="dashboard"
+            />
           ) : (
             <NavLink href={"/login"} name="Login" />
           )}
