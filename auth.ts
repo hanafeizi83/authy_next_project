@@ -9,7 +9,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 password: { label: 'email', type: 'password' },
             },
             authorize: async (credentials) => {
-                if (credentials.password === 'admin' && credentials.userName === 'admin') {
+                if (credentials.password && credentials.userName) {
                     return {
                         id: '1',
                         name: 'admin'
