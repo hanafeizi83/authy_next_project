@@ -9,7 +9,6 @@ interface IDashboardLayoutProp {
 }
 const DashboardLayout = async ({ children }: IDashboardLayoutProp) => {
   const session = await auth();
-  console.log(session);
   
 
   if(!session){
